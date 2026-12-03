@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc Để Dẫn – Sách quản trị</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: trẻ, vui, thẳng thắn – nhà sách nhỏ cho người mới làm sếp
+   IDEA: một kệ sách đầy màu, mỗi cuốn là một khối màu phẳng
+   PICTURE: chồng sách SVG lớn ở hero, bìa sách vẽ bằng khối màu
+   COLOUR and TYPE: nền trắng ấm, vàng nắng chủ đạo, đỏ san hô nhấn, mực đen; Be Vietnam Pro
+   LAYOUT: thanh freeship, header dính, hero, kệ sách lọc được, combo, chính sách, FAQ, giỏ hàng trượt */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#15120f);--ink:light-dark(#17130f,#f6f1e8);--mute:light-dark(#6b6157,#b5aa9c);--card:light-dark(#fff,#201b17);--line:light-dark(#ece2d0,#3a322a);--soft:light-dark(#fff3c4,#2a2418);--sun:#ffd23f;--coral:#ff5a36;--sunink:#17130f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sunink);color:#fff;text-align:center;font-size:14px;padding:8px 12px}
+.top b{color:var(--sun)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font-weight:900;font-size:22px;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{display:inline-block;width:28px;height:28px;border-radius:8px;background:var(--coral);box-shadow:6px 0 0 var(--sun)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:inherit;text-decoration:none;font-weight:500}
+.cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700}
+.cartbtn span{background:var(--sun);color:var(--sunink);border-radius:999px;min-width:24px;padding:0 6px;font-size:14px}
+.hero{background:var(--sun);color:var(--sunink)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,60px);font-weight:900;line-height:1.02}
+.hero p{font-size:18px;max-width:34ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--sunink);font-weight:800;text-decoration:none;background:var(--sunink);color:#fff}
+.btn.alt{background:transparent;color:var(--sunink)}
+.btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.perks{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:22px;font-weight:700;font-size:15px}
+.perks span::before{content:"✓ ";color:var(--coral)}
+.fig{position:relative;min-height:340px}.fig svg{width:100%;height:auto;display:block}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.tools input,.tools select{min-height:46px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:0 14px;font-size:16px}
+.tools input{flex:1 1 240px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.cover{position:relative;aspect-ratio:2/3;border-radius:6px 14px 14px 6px;background:var(--c);color:var(--f);padding:14% 12%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:inset 8px 0 0 rgba(0,0,0,.14),0 10px 20px -10px rgba(0,0,0,.4);border:0;width:100%;text-align:left}
+.cover b{font-size:clamp(17px,2vw,21px);font-weight:900;line-height:1.1;position:relative}
+.cover small{font-size:13px;font-weight:600;opacity:.85;position:relative}
+.cover::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;right:-18%;bottom:-12%;background:var(--f);opacity:.16}
+.tag{position:absolute;top:10px;right:10px;background:var(--coral);color:#fff;font-size:13px;font-weight:800;padding:3px 9px;border-radius:999px;z-index:1}
+.card h3{font-size:16px;font-weight:800}
+.au{color:var(--mute);font-size:14px}
+.price{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.price b{font-size:19px;color:var(--coral)}.price s{color:var(--mute);font-size:14px}
+.add{min-height:44px;border-radius:12px;border:0;background:var(--sun);color:var(--sunink);font-weight:800;margin-top:auto}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.combo{background:var(--coral);color:#fff}
+.cg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.minis{display:flex;gap:12px}.minis .cover{flex:1;padding:12%}.minis .cover b{font-size:14px}.minis .cover small{display:none}
+.combo .btn{background:#fff;color:var(--coral);border-color:#fff}
+.pols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:22px}
+.pol{background:var(--soft);border-radius:20px;padding:20px}.pol h3{font-size:18px;margin-bottom:6px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:800;cursor:pointer;min-height:28px}
+footer{background:var(--sunink);color:#eee;font-size:15px}footer a{color:var(--sun)}
+.note{font-size:13px;color:var(--mute)}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(10,8,6,.55);z-index:50;display:none}
+.ov.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:60;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px}
+.db{flex:1;overflow-y:auto;padding:16px 18px}
+.df{border-top:1px solid var(--line);padding:16px 18px;display:grid;gap:10px}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.it .cover{padding:6px;border-radius:3px 6px 6px 3px}.it .cover b,.it .cover small{display:none}
+.it h3{font-size:15px}
+.qty{display:flex;align-items:center;gap:4px}.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:800}
+.ship{background:var(--soft);border-radius:14px;padding:12px;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral)}
+.sum{display:flex;justify-content:space-between;white-space:nowrap}.sum.t{font-size:20px;font-weight:900}
+.f{display:grid;gap:12px}.f label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.f input,.f select,.f textarea{min-height:46px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:16px;font-weight:400}
+.f .err{color:var(--coral);font-weight:600;font-size:13px;min-height:0}
+.pay{display:grid;gap:8px}.pay label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600}
+.pay input{min-height:auto;width:20px;height:20px;accent-color:var(--coral)}
+.cp{display:flex;gap:8px}.cp input{flex:1}.cp button{min-height:46px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);padding:0 16px;font-weight:700}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:90vh;overflow:auto;background:var(--bg);border-radius:24px;z-index:60;padding:24px;display:none}
+.modal.on{display:block}
+.mg{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px}
+.mg h2{font-size:28px;margin:4px 0}
+.ok{text-align:center}.ok .big{font-size:48px}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
+.mbar button{width:100%;min-height:54px;border-radius:16px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--coral);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:820px){nav{display:none}.hg,.cg{grid-template-columns:minmax(0,1fr)}.fig{min-height:0;max-width:440px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:10px;border-radius:16px}.mg{grid-template-columns:minmax(0,1fr)}.mg .cover{max-width:180px}.mbar.has{display:block}footer{padding-bottom:90px}.cartbtn em{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">🚚 Freeship đơn từ <b>300.000đ</b> · Thanh toán khi nhận hàng toàn quốc</div>
+<header><div class="hd">
+  <a class="logo" href="#top"><i></i>Đọc Để Dẫn</a>
+  <nav><a href="#shop">Sách</a><a href="#combo">Combo</a><a href="#policy">Chính sách</a><a href="#faq">Hỏi đáp</a></nav>
+  <button class="cartbtn" id="openCart" aria-label="Mở giỏ hàng">🛒 <em>Giỏ hàng</em> <span id="cnt">0</span></button>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap hg">
+  <div>
+    <h1>Sách quản trị cho sếp trẻ – đọc gọn, dẫn đội giỏi.</h1>
+    <p>Những đầu sách kinh điển về lãnh đạo, chiến lược và hiệu suất, chọn sẵn cho người mới quản lý đội nhóm.</p>
+    <div class="row"><a class="btn" href="#shop">Chọn sách ngay</a><a class="btn alt" href="#combo">Xem combo tiết kiệm</a></div>
+    <div class="perks"><span>Sách chính hãng</span><span>Đổi trả 7 ngày</span><span>Gói kỹ, giao nhanh</span></div>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 440 360">
+      <ellipse cx="220" cy="332" rx="180" ry="16" fill="#000" opacity=".12"/>
+      <g>
+        <rect x="70" y="262" width="300" height="62" rx="8" fill="#17130f"/><rect x="70" y="262" width="300" height="10" fill="#fff" opacity=".15"/><rect x="96" y="284" width="120" height="10" rx="5" fill="#ffd23f"/>
+        <rect x="96" y="204" width="270" height="58" rx="8" fill="#ff5a36"/><rect x="96" y="204" width="270" height="9" fill="#fff" opacity=".2"/><rect x="300" y="222" width="44" height="22" rx="11" fill="#fff" opacity=".85"/>
+        <rect x="60" y="150" width="280" height="54" rx="8" fill="#0aa5c2"/><rect x="60" y="150" width="280" height="9" fill="#fff" opacity=".2"/><rect x="84" y="170" width="160" height="8" rx="4" fill="#fff" opacity=".8"/>
+        <rect x="100" y="100" width="250" height="50" rx="8" fill="#fff"/><rect x="100" y="100" width="250" height="50" rx="8" fill="none" stroke="#17130f" stroke-width="3"/><rect x="124" y="118" width="90" height="14" rx="7" fill="#ff5a36"/>
+      </g>
+      <g transform="translate(150 22)">
+        <path d="M0 78 Q70 50 140 78 L140 82 Q70 58 0 82Z" fill="#17130f"/>
+        <path d="M0 74 Q35 52 70 66 L70 10 Q35 -4 0 18Z" fill="#fff" stroke="#17130f" stroke-width="3"/>
+        <path d="M140 74 Q105 52 70 66 L70 10 Q105 -4 140 18Z" fill="#fffbe8" stroke="#17130f" stroke-width="3"/>
+        <path d="M14 30 Q35 22 58 28M14 42 Q35 34 58 40M82 28 Q105 22 126 30M82 40 Q105 34 126 42" stroke="#17130f" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".5"/>
+      </g>
+      <g transform="translate(372 196)"><rect x="-22" y="40" width="44" height="40" rx="6" fill="#ff5a36"/><path d="M0 40 C-4 20 -26 14 -30 -4 C-10 -2 -2 16 0 40 C2 12 14 -10 34 -12 C30 10 8 20 0 40Z" fill="#2f9e5b"/></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band" id="shop"><div class="wrap">
+  <h2>Kệ sách quản trị</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Tìm tên sách hoặc tác giả…" aria-label="Tìm sách">
+    <select id="sort" aria-label="Sắp xếp"><option value="">Nổi bật</option><option value="up">Giá thấp → cao</option><option value="down">Giá cao → thấp</option><option value="off">Giảm nhiều nhất</option></select>
+  </div>
+  <div class="chips" id="cats"></div>
+  <div class="grid" id="grid" style="margin-top:18px"></div>
+  <p class="note" style="margin-top:14px">Giá và mô tả là nội dung mẫu, bạn thay bằng giá thật của cửa hàng.</p>
+</div></section>
+
+<section class="band combo" id="combo"><div class="wrap cg">
+  <div>
+    <h2>Combo Sếp Trẻ – 3 cuốn nhập môn</h2>
+    <p style="font-size:18px">Hiểu “vì sao” mình dẫn dắt, đặt mục tiêu bằng OKR và học cách đưa công ty từ tốt lên vĩ đại.</p>
+    <div class="price" style="margin:14px 0"><b style="color:#fff;font-size:30px" id="cbP"></b><s style="color:#ffe1d8" id="cbO"></s></div>
+    <button class="btn" id="cbAdd">Thêm combo vào giỏ</button>
+  </div>
+  <div class="minis" id="cbBooks"></div>
+</div></section>
+
+<section class="band" id="policy"><div class="wrap">
+  <h2>Mua online yên tâm</h2>
+  <div class="pols">
+    <div class="pol"><h3>🚚 Giao toàn quốc</h3>Nội thành 1–2 ngày, tỉnh 3–5 ngày. Phí 30.000đ, miễn phí đơn từ 300.000đ.</div>
+    <div class="pol"><h3>💵 Trả khi nhận hàng</h3>Kiểm tra sách rồi mới thanh toán. Hoặc chuyển khoản nếu bạn thích.</div>
+    <div class="pol"><h3>🔁 Đổi trả 7 ngày</h3>Sách lỗi in, rách, giao nhầm được đổi miễn phí.</div>
+    <div class="pol"><h3>📦 Gói chống sốc</h3>Bọc màng co và hộp cứng, sách đến tay còn thẳng góc.</div>
+  </div>
+  <p class="note" style="margin-top:12px">Chính sách mẫu, bạn chỉnh theo cách cửa hàng thật sự làm.</p>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap" style="max-width:760px">
+  <h2 style="margin-bottom:8px">Hỏi nhanh – đáp gọn</h2>
+  <details><summary>Bao lâu tôi nhận được sách?</summary>Đơn đặt trước 15h được gửi trong ngày. Nội thành 1–2 ngày, các tỉnh 3–5 ngày.</details>
+  <details><summary>Tôi có được kiểm tra hàng trước khi trả tiền không?</summary>Có. Với đơn thanh toán khi nhận hàng, bạn được mở hộp kiểm tra trước.</details>
+  <details><summary>Có xuất hoá đơn cho công ty không?</summary>Có, ghi thông tin công ty vào ô ghi chú khi đặt hàng.</details>
+  <details><summary>Mua số lượng lớn làm quà cho nhân viên?</summary>Nhắn Zalo cho shop để nhận báo giá theo số lượng.</details>
+</div></section>
+
+<footer class="band"><div class="wrap row" style="justify-content:space-between;align-items:flex-start;gap:24px">
+  <div><b style="font-size:20px;color:#fff">Đọc Để Dẫn</b><br>Nhà sách quản trị online<br><span style="opacity:.7">Tên, địa chỉ và số điện thoại là nội dung mẫu.</span></div>
+  <div>Hotline/Zalo: <b>0900 000 000</b><br><a href="https://zalo.me/0900000000">Chat Zalo với shop</a><br>Email: hello@docdedan.vn</div>
+</div></footer>
+
+<div class="mbar" id="mbar"><button id="mbarBtn"><span>🛒 <span id="mCnt">0</span> cuốn</span><span id="mTot">0đ</span></button></div>
+<div class="ov" id="ov"></div>
+
+<aside class="drawer" id="drawer" aria-label="Giỏ hàng">
+  <div class="dh"><h2 id="dTitle">Giỏ hàng</h2><button class="x" data-close aria-label="Đóng">×</button></div>
+  <div class="db" id="dBody"></div>
+  <div class="df" id="dFoot"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const B=[
+{id:'b1',t:'Từ Tốt Đến Vĩ Đại',a:'Jim Collins',cat:'Chiến lược',p:159000,o:199000,c:'#ff5a36',f:'#fff',d:'Vì sao vài công ty bình thường lại bứt lên thành vĩ đại và giữ được vị thế lâu dài? Collins so sánh từng cặp doanh nghiệp để rút ra những nguyên tắc như lãnh đạo cấp độ 5 và “khái niệm con nhím”.'},
+{id:'b2',t:'7 Thói Quen Hiệu Quả',a:'Stephen R. Covey',cat:'Hiệu suất',p:165000,o:210000,c:'#2f6fe4',f:'#fff',d:'Quản lý bản thân trước khi quản lý người khác: chủ động, bắt đầu từ mục tiêu cuối cùng, ưu tiên việc quan trọng và tư duy cùng thắng.'},
+{id:'b3',t:'Khởi Nghiệp Tinh Gọn',a:'Eric Ries',cat:'Khởi nghiệp',p:139000,o:169000,c:'#ffd23f',f:'#17130f',d:'Vòng lặp xây dựng – đo lường – học hỏi giúp đội nhóm thử ý tưởng nhanh bằng sản phẩm khả dụng tối thiểu thay vì đoán mò.'},
+{id:'b4',t:'Chiến Lược Đại Dương Xanh',a:'W. Chan Kim & Renée Mauborgne',cat:'Chiến lược',p:179000,o:229000,c:'#0aa5c2',f:'#fff',d:'Thay vì lao vào cạnh tranh đẫm máu, hãy mở ra khoảng thị trường mới. Sách có công cụ cụ thể như sơ đồ chiến lược và khung bốn hành động.'},
+{id:'b5',t:'Bắt Đầu Với Câu Hỏi Tại Sao',a:'Simon Sinek',cat:'Lãnh đạo',p:129000,o:159000,c:'#17130f',f:'#ffd23f',d:'Mô hình “vòng tròn vàng”: người lãnh đạo truyền cảm hứng nói về lý do trước, rồi mới đến cách làm và sản phẩm.'},
+{id:'b6',t:'Lãnh Đạo Ăn Sau Cùng',a:'Simon Sinek',cat:'Lãnh đạo',p:149000,o:185000,c:'#7a4dff',f:'#fff',d:'Vì sao có những đội nhóm tin tưởng và gắn bó với nhau? Sinek giải thích vai trò của người lãnh đạo trong việc tạo cảm giác an toàn cho cả đội.'},
+{id:'b7',t:'Làm Điều Quan Trọng',a:'John Doerr',cat:'Hiệu suất',p:155000,o:189000,c:'#ff8fb1',f:'#17130f',d:'Đặt mục tiêu bằng OKR – mục tiêu và kết quả then chốt – qua câu chuyện thực tế ở nhiều công ty công nghệ.'},
+{id:'b8',t:'Nguyên Tắc',a:'Ray Dalio',cat:'Lãnh đạo',p:299000,o:369000,c:'#e8e2d4',f:'#17130f',d:'Những nguyên tắc sống và làm việc nhà sáng lập Bridgewater đúc kết, từ cách ra quyết định đến xây văn hoá minh bạch.'}];
+const COMBO={ids:['b5','b7','b1']};
+const SHIP=30000,FREE=300000,CODE='DOCDEDAN';
+const $=s=>document.querySelector(s);
+const vnd=n=>n.toLocaleString('vi-VN')+'đ';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>B.find(b=>b.id===id);
+let cart={},cat='Tất cả',coupon=false,step='cart';
+try{const s=JSON.parse(localStorage.getItem('ddd-cart')||'{}');if(s&&typeof s==='object')for(const k in s)if(byId(k))cart[k]=+s[k]||0}catch(e){}
+const save=()=>{try{localStorage.setItem('ddd-cart',JSON.stringify(cart))}catch(e){}};
+const cover=(b,tag)=>`<div class="cover" style="--c:${b.c};--f:${b.f}">${tag?`<span class="tag">-${Math.round((1-b.p/b.o)*100)}%</span>`:''}<b>${esc(b.t)}</b><small>${esc(b.a)}</small></div>`;
+const cats=['Tất cả',...new Set(B.map(b=>b.cat))];
+function renderCats(){$('#cats').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+function renderGrid(){
+  const q=$('#q').value.trim().toLowerCase(),s=$('#sort').value;
+  let L=B.filter(b=>(cat==='Tất cả'||b.cat===cat)&&(b.t+' '+b.a).toLowerCase().includes(q));
+  if(s==='up')L.sort((a,b)=>a.p-b.p);if(s==='down')L.sort((a,b)=>b.p-a.p);if(s==='off')L.sort((a,b)=>(a.p/a.o)-(b.p/b.o));
+  $('#grid').innerHTML=L.length?L.map(b=>`<article class="card"><button class="cover" style="--c:${b.c};--f:${b.f}" data-view="${b.id}" aria-label="Xem ${esc(b.t)}"><span class="tag">-${Math.round((1-b.p/b.o)*100)}%</span><b>${esc(b.t)}</b><small>${esc(b.a)}</small></button><h3>${esc(b.t)}</h3><div class="au">${esc(b.a)}</div><div class="price"><b>${vnd(b.p)}</b><s>${vnd(b.o)}</s></div><button class="add" data-add="${b.id}">Thêm vào giỏ</button></article>`).join(''):'<div class="empty" style="grid-column:1/-1">Không tìm thấy sách phù hợp. Thử từ khoá khác nhé.</div>';
+}
+function totals(){
+  const items=Object.entries(cart).filter(([,q])=>q>0);
+  const count=items.reduce((s,[,q])=>s+q,0);
+  const sub=items.reduce((s,[id,q])=>s+byId(id).p*q,0);
+  const disc=coupon?Math.round(sub*0.1/1000)*1000:0;
+  const ship=sub===0||sub>=FREE?0:SHIP;
+  return{items,count,sub,disc,ship,total:sub-disc+ship};
+}
+function badge(){const t=totals();$('#cnt').textContent=t.count;$('#mCnt').textContent=t.count;$('#mTot').textContent=vnd(t.total);$('#mbar').classList.toggle('has',t.count>0)}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)}
+function add(id,n=1){cart[id]=(cart[id]||0)+n;save();badge();if($('#drawer').classList.contains('on'))renderDrawer();}
+function sumRows(t){return `<div class="sum"><span>Tạm tính</span><span>${vnd(t.sub)}</span></div>${t.disc?`<div class="sum"><span>Mã ${CODE} (-10%)</span><span>-${vnd(t.disc)}</span></div>`:''}<div class="sum"><span>Phí giao hàng</span><span>${t.ship?vnd(t.ship):'Miễn phí'}</span></div><div class="sum t"><span>Tổng</span><span>${vnd(t.total)}</span></div>`}
+function renderDrawer(){
+  const t=totals();
+  if(step==='cart'){
+    $('#dTitle').textContent='Giỏ hàng';
+    if(!t.count){$('#dBody').innerHTML='<div class="empty">Giỏ hàng đang trống.<br><br><a class="btn" href="#shop" data-close>Chọn sách</a></div>';$('#dFoot').innerHTML='';return}
+    const left=FREE-t.sub;
+    $('#dBody').innerHTML=`<div class="ship">${left>0?`Mua thêm <b>${vnd(left)}</b> để được <b>miễn phí giao hàng</b>`:'🎉 Đơn của bạn được <b>miễn phí giao hàng</b>'}<div class="bar"><i style="width:${Math.min(100,t.sub/FREE*100)}%"></i></div></div>`+
+    t.items.map(([id,q])=>{const b=byId(id);return `<div class="it">${cover(b)}<div><h3>${esc(b.t)}</h3><div class="price"><b style="font-size:15px">${vnd(b.p)}</b></div></div><div class="qty"><button data-dec="${id}" aria-label="Bớt">−</button><b style="min-width:22px;text-align:center">${q}</b><button data-inc="${id}" aria-label="Thêm">+</button></div></div>`}).join('')+
+    `<div class="cp" style="margin-top:14px"><input id="cpIn" placeholder="Mã giảm giá" aria-label="Mã giảm giá" value="${coupon?CODE:''}"><button id="cpBtn">Áp dụng</button></div><p class="note">Thử mã mẫu <b>${CODE}</b> để giảm 10%.</p>`;
+    $('#dFoot').innerHTML=sumRows(t)+'<button class="btn coral" id="toCheckout" style="width:100%">Đặt hàng</button>';
+  }else if(step==='checkout'){
+    $('#dTitle').textContent='Thông tin giao hàng';
+    $('#dBody').innerHTML=`<form class="f" id="ck" novalidate>
+      <label>Họ và tên<input id="fName" autocomplete="name" required></label>
+      <label>Số điện thoại<input id="fPhone" type="tel" inputmode="numeric" autocomplete="tel" required><span class="err" id="ePhone"></span></label>
+      <label>Tỉnh / Thành phố<select id="fCity"><option>TP. Hồ Chí Minh</option><option>Hà Nội</option><option>Đà Nẵng</option><option>Cần Thơ</option><option>Hải Phòng</option><option>Tỉnh/thành khác</option></select></label>
+      <label>Địa chỉ nhận hàng<input id="fAddr" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã" required></label>
+      <div class="pay"><b style="font-size:14px">Thanh toán</b><label><input type="radio" name="pay" value="COD" checked>Trả tiền khi nhận hàng (COD)</label><label><input type="radio" name="pay" value="CK">Chuyển khoản ngân hàng</label></div>
+      <label>Ghi chú<textarea id="fNote" rows="2" placeholder="Giờ nhận hàng, xuất hoá đơn…"></textarea></label>
+      <span class="err" id="eAll"></span></form>`;
+    $('#dFoot').innerHTML=sumRows(t)+'<div class="row"><button class="btn alt" id="back" style="flex:1;color:var(--ink);border-color:var(--ink)">Quay lại</button><button class="btn coral" id="place" style="flex:2">Xác nhận đặt hàng</button></div>';
+  }
+}
+function openDrawer(){step='cart';renderDrawer();$('#drawer').classList.add('on');$('#ov').classList.add('on')}
+function closeAll(){$('#drawer').classList.remove('on');$('#modal').classList.remove('on');$('#ov').classList.remove('on')}
+function view(id){const b=byId(id);const m=$('#modal');
+  m.innerHTML=`<div class="mg">${cover(b,1)}<div><div class="au">${esc(b.cat)}</div><h2>${esc(b.t)}</h2><div class="au" style="margin-bottom:10px">${esc(b.a)}</div><p>${esc(b.d)}</p><div class="price" style="margin:12px 0"><b style="font-size:26px">${vnd(b.p)}</b><s>${vnd(b.o)}</s></div><div class="row"><button class="btn coral" data-buy="${b.id}">Mua ngay</button><button class="btn alt" data-add="${b.id}" style="color:var(--ink);border-color:var(--ink)">Thêm vào giỏ</button><button class="x" data-close aria-label="Đóng" style="margin-left:auto">×</button></div></div></div>`;
+  m.classList.add('on');$('#ov').classList.add('on')}
+function place(){
+  const name=$('#fName').value.trim(),phone=$('#fPhone').value.replace(/\D/g,''),addr=$('#fAddr').value.trim();
+  $('#ePhone').textContent=/^0\d{9}$/.test(phone)?'':'Số điện thoại gồm 10 số, bắt đầu bằng 0.';
+  if(!name||!addr||!/^0\d{9}$/.test(phone)){$('#eAll').textContent='Vui lòng điền đủ họ tên, số điện thoại và địa chỉ.';return}
+  const t=totals(),pay=document.querySelector('input[name=pay]:checked').value,code='DDD'+String(Date.now()).slice(-6);
+  const txt=`Đơn ${code}\n${t.items.map(([id,q])=>`- ${byId(id).t} x${q}`).join('\n')}\nTổng: ${vnd(t.total)} (${pay==='COD'?'COD':'Chuyển khoản'})\n${name} – ${phone}\n${addr}, ${$('#fCity').value}${$('#fNote').value.trim()?'\nGhi chú: '+$('#fNote').value.trim():''}`;
+  $('#dTitle').textContent='Đặt hàng thành công';
+  $('#dBody').innerHTML=`<div class="ok"><div class="big">🎉</div><h2 style="font-size:24px">Cảm ơn ${esc(name)}!</h2><p>Mã đơn <b>${code}</b>. Shop sẽ gọi số <b>${esc(phone)}</b> để xác nhận.</p>${pay==='CK'?`<div class="ship" style="text-align:left">Chuyển khoản <b>${vnd(t.total)}</b> tới STK mẫu <b>0123 456 789</b> – Ngân hàng ABC, nội dung <b>${code}</b>.</div>`:''}<pre class="ship" style="text-align:left;white-space:pre-wrap;font:inherit;font-size:14px" id="ordTxt">${esc(txt)}</pre><div class="row" style="justify-content:center"><button class="btn" id="copyOrd">Sao chép đơn</button><a class="btn coral" href="https://zalo.me/0900000000">Gửi qua Zalo</a></div><p class="note">Zalo shop: 0900 000 000</p></div>`;
+  $('#dFoot').innerHTML='<button class="btn alt" data-close style="width:100%;color:var(--ink);border-color:var(--ink)">Tiếp tục mua sắm</button>';
+  step='done';cart={};coupon=false;save();badge();
+}
+document.addEventListener('click',e=>{
+  const g=s=>e.target.closest(s);let el;
+  if(el=g('[data-cat]')){cat=el.dataset.cat;renderCats();renderGrid()}
+  else if(el=g('[data-add]')){add(el.dataset.add);toast('Đã thêm vào giỏ ✓')}
+  else if(el=g('[data-buy]')){add(el.dataset.buy);$('#modal').classList.remove('on');openDrawer()}
+  else if(el=g('[data-view]'))view(el.dataset.view);
+  else if(el=g('[data-inc]')){add(el.dataset.inc)}
+  else if(el=g('[data-dec]')){const id=el.dataset.dec;cart[id]=Math.max(0,(cart[id]||0)-1);if(!cart[id])delete cart[id];save();badge();renderDrawer()}
+  else if(g('[data-close]')||e.target.id==='ov')closeAll();
+  else if(g('#openCart')||g('#mbarBtn'))openDrawer();
+  else if(g('#cbAdd')){COMBO.ids.forEach(id=>cart[id]=(cart[id]||0)+1);save();badge();openDrawer()}
+  else if(g('#cpBtn')){const v=$('#cpIn').value.trim().toUpperCase();coupon=v===CODE;toast(coupon?'Đã áp dụng mã -10%':'Mã không hợp lệ');renderDrawer()}
+  else if(g('#toCheckout')){step='checkout';renderDrawer()}
+  else if(g('#back')){step='cart';renderDrawer()}
+  else if(g('#place'))place();
+  else if(g('#copyOrd')){try{navigator.clipboard.writeText($('#ordTxt').textContent).then(()=>toast('Đã sao chép'),()=>toast('Hãy chọn và sao chép thủ công'))}catch(err){toast('Hãy chọn và sao chép thủ công')}}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#q').addEventListener('input',renderGrid);$('#sort').addEventListener('change',renderGrid);
+const cb=COMBO.ids.map(byId),cbO=cb.reduce((s,b)=>s+b.p,0);
+$('#cbP').textContent=vnd(cbO)+' · freeship';$('#cbO').textContent=vnd(cb.reduce((s,b)=>s+b.o,0));
+$('#cbBooks').innerHTML=cb.map(b=>cover(b)).join('');
+renderCats();renderGrid();badge();
+}
+</script>
+</body>
+</html>
